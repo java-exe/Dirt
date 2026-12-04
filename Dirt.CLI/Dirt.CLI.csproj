@@ -14,4 +14,10 @@
     <ProjectReference Include="..\Dirt.TypeChecker\Dirt.TypeChecker.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="test.dirt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
