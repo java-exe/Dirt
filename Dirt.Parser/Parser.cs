@@ -113,7 +113,7 @@ namespace Dirt.Parser
                 case TokenType.NumberLiteral:
                     return new NumberLiteralNode(int.Parse(current.Value));
                 case TokenType.DecimalLiteral:
-                    return new DecimalLiteralNode(decimal.Parse(current.Value, System.Globalization.NumberStyles.Any));
+                    return new DecimalLiteralNode(decimal.Parse(current.Value, System.Globalization.CultureInfo.InvariantCulture));
                 case TokenType.True:
                     return new BoolLiteralNode(true);
                 case TokenType.False:
@@ -167,7 +167,7 @@ namespace Dirt.Parser
             }
             return left;
         }
-
+        
         private AstNode ParseExpression()
         {
             AstNode left = ParseAddition();

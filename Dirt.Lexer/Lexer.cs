@@ -1,4 +1,6 @@
-﻿namespace Dirt.Lexer
+﻿using System.Diagnostics.Contracts;
+
+namespace Dirt.Lexer
 {
     public class Lexer
     {
@@ -93,6 +95,7 @@
                         break;
                     case ' ':
                     case '\t':
+                    case '\r':
                         break;
                         // cat 3 cases
                     default:

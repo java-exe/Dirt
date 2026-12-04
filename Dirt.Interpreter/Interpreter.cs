@@ -13,6 +13,10 @@ namespace Dirt.Interpreter
         public void Run(List<AstNode> nodes)
         {
             foreach (AstNode node in nodes)
+                if (node is FunctionDeclaration f)
+                    _functions[f.Name] = f;
+
+            foreach (AstNode node in nodes)
                 Execute(node);
         }
 
@@ -21,24 +25,48 @@ namespace Dirt.Interpreter
             switch (node)
             {
                 case BinaryExpression b:
-                    int left = (int)Evaluate(b.Left);
-                    int right = (int)Evaluate(b.Right);
+                    object leftv = Evaluate(b.Left);
+                    object rightv = Evaluate(b.Right);
+                    if (leftv is string ls && rightv is string rs)
+                    {
+                        if (b.Op == TokenType.Plus)
+                            return ls + rs;
+                        throw new Exception("Only + is allowed for strings");
+                    }
+                    if (leftv is int left && rightv is int right)
+                    {
+                        switch (b.Op)
+                        {
+                            case TokenType.Star: return left * right;
+                            case TokenType.Slash: return left / right;
+                            case TokenType.Plus: return left + right;
+                            case TokenType.Minus: return left - right;
+                            case TokenType.Greater: return left > right;
+                            case TokenType.Smaller: return left < right;
+                            case TokenType.GreaterEquals: return left >= right;
+                            case TokenType.SmallerEquals: return left <= right;
+                            case TokenType.EqualsEquals: return left == right;
+                            case TokenType.NotEquals: return left != right;
+
+                        }
+                    }
+                    decimal leftd = Convert.ToDecimal(leftv);
+                    decimal rightd = Convert.ToDecimal(rightv);
                     switch (b.Op)
                     {
-                        case TokenType.Star: return left * right;
-                        case TokenType.Slash: return left / right;
-                        case TokenType.Plus: return left + right;
-                        case TokenType.Minus: return left - right;
-                        case TokenType.Greater: return left > right;
-                        case TokenType.Smaller: return left < right;
-                        case TokenType.GreaterEquals: return left >= right;
-                        case TokenType.SmallerEquals: return left <= right;
-                        case TokenType.EqualsEquals: return left == right;
-                        case TokenType.NotEquals: return left != right;
-                        default:
-                            throw new Exception($"Unknown Operator {b.Op}");
+                        case TokenType.Star: return leftd * rightd;
+                        case TokenType.Slash: return leftd / rightd;
+                        case TokenType.Plus: return leftd + rightd;
+                        case TokenType.Minus: return leftd - rightd;
+                        case TokenType.Greater: return leftd > rightd;
+                        case TokenType.Smaller: return leftd < rightd;
+                        case TokenType.GreaterEquals: return leftd >= rightd;
+                        case TokenType.SmallerEquals: return leftd <= rightd;
+                        case TokenType.EqualsEquals: return leftd == rightd;
+                        case TokenType.NotEquals: return leftd != rightd;
+                        default: throw new Exception($"Unknown Operator {b.Op}");
                     }
-                case NumberLiteralNode n:
+                        case NumberLiteralNode n:
                     return n.Value;
                 case DecimalLiteralNode d:
                     return d.Value;
@@ -129,7 +157,7 @@ namespace Dirt.Interpreter
                     break;
                 case Assignment a:
                     if(!_environment.ContainsKey(a.Name)){
-                        throw new Exception("Variable doesn't exist");
+                        throw new Exception($"Assignment failed {a.Name}");
                     }
                     _environment[a.Name] = Evaluate(a.Value);
                     break;
