@@ -31,6 +31,8 @@ out(add(x, y))      // prints 8
 - Loops with `when (x > 0) repeat { }` or `repeat 5 { }`
 - Pattern matching with `match (x) { 1 -> { } _ -> { } }`
 - Functions with `add(a: int): int { stop a }`
+-  `and` / `or` / `not` as logical operators
+
 
 Two ideas make Dirt its own thing. First, `when`, `repeat`, and `match` are
 building blocks you combine, instead of fixed constructs like `if`, `while`,
@@ -99,7 +101,6 @@ Requires the .NET SDK (8.0 or newer).
 
 ## Planned extensions
 
-- `and` / `or` / `not` as logical operators
 - calculating with decimals in the interpreter
 - implicit return — using the last line of a block instead of `stop`
 - `when` / `match` / `repeat` as expressions that return a value
